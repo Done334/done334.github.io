@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; media-src 'self' data: blob:; form-action 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-jPAvWI0ti611W6G64OEJqugrc1aI5sS2cL/LCWHnVYs='">
+  <title>Done334's Blog</title>
+  <link rel="icon" type="image/jpeg" sizes="64x64" href="assets/avatar-b70a626eaef8.jpg">
+  <link rel="license" href="assets/LICENSES.txt">
+  <script>/* Shared, local-only interface preferences for both the blog and its author tool. */
+'use strict';
+window.BlogLocale=(()=>{
+ const key='done334.blog.';
+ function load(name,fallback){try{return localStorage.getItem(key+name)||fallback}catch(_){return fallback}}
+ function save(name,value){try{localStorage.setItem(key+name,value)}catch(_){}}
+ let language=load('locale','zh')==='en'?'en':'zh',theme=load('theme','light')==='dark'?'dark':'light';
+ const tagNames={'科普':'Science','分享':'Sharing','教程':'Tutorials','博客':'Blog','整活':'Fun'};
+ const originals=new Map(Object.entries(tagNames).map(([zh,en])=>[en.toLowerCase(),zh]));
+ const t=(zh,en)=>language==='en'?en:zh;
+ function apply(){document.documentElement.lang=t('zh-Hans','en');document.documentElement.dataset.locale=language;document.documentElement.dataset.theme=theme}
+ function setLanguage(value){language=value==='en'?'en':'zh';save('locale',language);apply();return language}
+ function toggleLanguage(){return setLanguage(t('en','zh'))}
+ function toggleTheme(){theme=theme==='light'?'dark':'light';save('theme',theme);apply();return theme}
+ const tag=s=>t(s,tagNames[s]||s);
+ const originalTag=s=>originals.get(s.toLowerCase())||s;
+ apply();
+ return {t,tag,originalTag,setLanguage,toggleLanguage,toggleTheme,get language(){return language},get theme(){return theme}};
+})();
+</script>
+  <link rel="stylesheet" href="assets/blog-5e7755f1289a.css">
+  <script defer src="content.js?v=a5945f193220f241"></script>
+  <script defer src="assets/blog-073c7d0fa1dd.js"></script>
+</head>
+<body>
+  <div id="app" data-screen="home">
+    <button id="shade" data-action="closeSide" aria-label="关闭侧栏" tabindex="-1"></button>
+    <aside id="sidebar" aria-label="侧栏">
+      <div class="rail-top">
+        <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button class="icon-btn" data-icon="panel" data-action="toggleSide" aria-label="关闭侧栏" title="关闭侧栏"></button>
+        <button class="icon-btn" data-icon="search" data-action="search" aria-label="搜索文章" title="搜索文章（Ctrl / ⌘ + K）"></button>
+      </div>
+      <div id="modes" role="group" aria-label="页面"></div>
+      <div class="rail-scroll"><div id="recent"></div></div>
+      <div class="profile-bar">
+        <span id="profile"><img id="avatarProfile" src="assets/avatar-b70a626eaef8.jpg" alt="" width="26" height="26" decoding="async"><span>Done334's Blog</span></span>
+        <a id="githubProfile" class="icon-btn social-link" data-icon="github" href="https://github.com/Done334" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Done334 的 GitHub 主页（在新标签页打开）" title="Done334 · GitHub"></a>
+        <a id="biliProfile" class="icon-btn social-link" href="https://space.bilibili.com/1296299582" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-icon="bili" aria-label="Done334 的哔哩哔哩主页（新标签页）" title="哔哩哔哩"></a>
+      </div>
+    </aside>
+    <main id="workspace" aria-label="Done334&#39;s Blog">
+      <header id="top">
+        <div class="top-actions">
+          <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button id="openSide" class="icon-btn" data-icon="panel" data-action="toggleSide" title="打开侧栏" aria-label="打开侧栏" aria-controls="sidebar"></button>
+          <button class="icon-btn" data-icon="search" data-action="search" title="搜索文章" aria-label="搜索文章"></button>
+        </div>
+        <div class="ellipsis" id="conversationName" hidden></div>
+        <a id="githubTop" class="icon-btn social-link" data-icon="github" href="https://github.com/Done334" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Done334 的 GitHub 主页（在新标签页打开）" title="Done334 · GitHub"></a>
+        <a id="biliTop" class="icon-btn social-link" href="https://space.bilibili.com/1296299582" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-icon="bili" aria-label="Done334 的哔哩哔哩主页（新标签页）" title="哔哩哔哩"></a>
+        <button class="icon-btn" id="settingsToggle" data-action="settings" data-icon="gear" aria-label="设置" title="设置" aria-haspopup="dialog" aria-controls="dialog" aria-expanded="false"></button>
+        <button class="icon-btn" id="themeToggle" data-action="theme" data-icon="moon" aria-label="切换深色主题" title="切换深色主题" aria-pressed="false"></button>
+      </header>
+      <div id="messages" lang="zh-Hans" role="log" aria-label="本地导览" aria-live="polite" hidden><div id="transcript"></div></div>
+      <div id="entry">
+        <div id="home">
+          <h1 id="greeting" data-daily="true" lang="zh-Hans">把今天留一页。</h1>
+        </div>
+        <div id="compose">
+          <div id="promptBox">
+            <textarea id="input" rows="1" aria-label="向本站离线导览提问" placeholder="这里是Done334的个人博客。我在这里写各种我想要写的东西。你想看什么？" autocapitalize="sentences" autocomplete="off" spellcheck="false" maxlength="40000"></textarea>
+            <span id="typingHint" class="typing-hint" aria-hidden="true" hidden></span>
+            <div class="composer-actions">
+              <button id="send" data-action="send" data-icon="up" disabled aria-label="发送问题" title="发送问题"></button>
+            </div>
+          </div>
+        </div>
+        <div id="suggestions"></div>
+        <section id="homeArticles" aria-labelledby="homeArticlesTitle"></section>
+        <div id="disclosure" hidden>本地博客导览</div>
+      </div>
+      <div id="library" hidden></div>
+    </main>
+    <div id="popover" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialogTitle"><div id="dialogBody"></div></dialog>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</body>
+</html>
